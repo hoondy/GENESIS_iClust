@@ -24,6 +24,8 @@ The Snakemake files chain the steps:
 - `TEST_pass3.smk`: 08 and a third 06 pass
 - `TEST_rc2.smk`: 09-11
 
+Each run covers one brain region, set by `region` at the top of each file (default `PFC`). Outputs go to `<date>_<cohort>/<region>/<cohort>_<region>_*.h5ad`, logs to `<cohort>_<region>_*.log`, and step 01 merges the samples listed in that region's manifest (`<cohort>_<region>_manifest.txt`). The pass-2 exclude list and the pass-3 annotation are also per region.
+
 ## Gene names
 
 Step 02 names each gene using `annotation/all_genes_EnsemblInfo_104_1to1.csv`. In this table every Ensembl ID has its own name: its HGNC symbol, or its Ensembl ID if it has no symbol or shares its symbol with another gene (`02_anno.py` says which gene keeps a shared symbol). If two genes would still end up with the same name, step 02 stops with an error. Copy the table into each cohort's `annotation/` folder, where `TEST_pass2.smk` looks for it.
