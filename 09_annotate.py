@@ -11,7 +11,7 @@ Step 09 - Apply the curated annotation and re-embed (release step 1 of 3).
        (00_shared.umap_annotated).
 
 --annotation is a CSV with columns class,subclass,subtype (see
-YYMMDD_GEN_TEST_pass3_annotation.csv). The temporary files <input>_tmp1.h5ad
+YYMMDD_GEN_TEST_PFC_pass3_annotation.csv). The temporary files <input>_tmp1.h5ad
 and <input>_tmp2.h5ad are removed at the end.
 
 Snakemake: TEST_rc2.smk, rule `anno`
